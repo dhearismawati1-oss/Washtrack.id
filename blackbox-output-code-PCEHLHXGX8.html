@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WashTrack.id - Sistem Laundry UMKM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .form-section, .orders-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .section-title {
+            color: #333;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 3px solid #ff6b6b;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 0 3px rgba(255,107,107,0.1);
+        }
+
+        .totebag-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .radio-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .radio-group input[type="radio"] {
+            width: auto;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255,107,107,0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00b894, #00cec9);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #e17055, #d63031);
+        }
+
+        .orders-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 5px solid #ff6b6b;
+            transition: all 0.3s ease;
+        }
+
+        .order-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .order-code {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+
+        .order-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .status-badge {
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-diterima { background: #fdcb6e; color: #2d3436; }
+        .status-diproses { background: #00b894; color: white; }
+        .status-selesai { background: #00cec9; color: #2d3436; }
+        .status-diambil { background: #636e72; color: white; }
+
+        .status-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .total-price {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .totebag-group {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #999;
+            padding: 40px;
+            font-size: 1.1em;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧺 WashTrack.id</h1>
+            <p>Sistem Manajemen Laundry UMKM - Transaction Processing System</p>
+        </div>
+
+        <div class="main-content">
+            <!-- FORM INPUT ORDER -->
+            <div class="form-section">
+                <h2 class="section-title">📝 Input Order Baru</h2>
+                
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label>👤 Nama Pelanggan</label>
+                        <input type="text" id="customerName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>📱 No. HP</label>
+                        <input type="tel" id="customerPhone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>👜 Jenis Totebag</label>
+                        <div class="totebag-group">
+                            <div class="radio-group">
+                                <input type="radio" id="totebag1" name="totebag" value="Biru" required>
+                                <label for="totebag1">🟦 Biru</label>
+                            </div>
+                            <div class="radio-group">
+                                <input type="radio" id="totebag2" name="totebag" value="Merah" required>
+                                <label for="totebag2">🔴 Merah</label>
+                            </div>
+                            <div class="radio-group">
+                                <input type="radio" id="totebag3" name="totebag" value="Hijau" required>
+                                <label for="totebag3">🟢 Hijau</label>
+                            </div>
+                            <div class="radio-group">
+                                <input type="radio" id="totebag4" name="totebag" value="Kuning" required>
+                                <label for="totebag4">🟡 Kuning</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>⚙️ Jenis Layanan</label>
+                        <select id="serviceType" required>
+                            <option value="">Pilih layanan...</option>
+                            <option value="kiloan">Kiloan (Rp 8.000/kg)</option>
+                            <option value="satuan">Satuan (Rp 5.000/pcs)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="quantityLabel">⚖️ Berat (kg) / Jumlah Barang</label>
+                        <input type="number" id="quantity" min="0.1" step="0.1" required>
+                    </div>
+
+                    <div class="total-price" id="totalPrice" style="display: none;">
+                        Total Harga: Rp <span id="priceValue">0</span>
+                    </div>
+
+                    <button type="submit" class="btn">✅ Simpan Order</button>
+                </form>
+            </div>
+
+            <!-- DAFTAR ORDERS -->
+            <div class="orders-section">
+                <h2 class="section-title">📋 Daftar Orders</h2>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalOrders">0</div>
+                        <div>Total Orders</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="pendingOrders">0</div>
+                        <div>Menunggu</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="completedOrders">0</div>
+                        <div>Selesai</div>
+                    </div>
+                </div>
+
+                <div class="orders-list" id="ordersList">
+                    <div class="empty-state">
+                        📭 Belum ada order<br>
+                        <small>Tambahkan order pertama Anda!</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class WashTrack {
+            constructor() {
+                this.orders = JSON.parse(localStorage.getItem('washTrackOrders')) || [];
+                this.init();
+            }
+
+            init() {
+                this.bindEvents();
+                this.renderOrders();
+                this.updateStats();
+            }
+
+            bindEvents() {
+                const form = document.getElementById('orderForm');
+                const serviceType = document.getElementById('serviceType');
+                const quantity = document.getElementById('quantity');
+                const customerName = document.getElementById('customerName');
+
+                form.addEventListener('submit', (e) => this.handleSubmit(e));
+                serviceType.addEventListener('change', () => this.calculatePrice());
+                quantity.addEventListener('input', () => this.calculatePrice());
+                customerName.addEventListener('input', () => this.generateOrderCode());
+            }
+
+            generateOrderCode() {
+                const customerName = document.getElementById('customerName').value.trim();
+                if (customerName) {
+                    const initials = customerName.split(' ').map(n => n[0]).join('').toUpperCase();
+                    const code = `LDRY-${String(this.orders.length + 1).padStart(3, '0')}`;
+                    // Kode sudah otomatis di-generate saat save
+                }
+            }
+
+            calculatePrice() {
+                const serviceType = document.getElementById('serviceType').value;
+                const quantity = parseFloat(document.getElementById('quantity').value) || 0;
+                const totalPriceEl = document.getElementById('totalPrice');
+                const priceValueEl = document.getElementById('priceValue');
+                const quantityLabel = document.getElementById('quantityLabel');
+
+                if (!serviceType || quantity === 0) {
+                    totalPriceEl.style.display = 'none';
+                    return;
+                }
+
+                let pricePerUnit = serviceType === 'kiloan' ? 8000 : 5000;
+                let total = pricePerUnit * quantity;
+                
+                quantityLabel.textContent = serviceType === 'kiloan' ? 
+                    '⚖️ Berat (kg)' : '📦 Jumlah Barang (pcs)';
+
+                priceValueEl.textContent = total.toLocaleString('id-ID');
+                totalPriceEl.style.display = 'block';
+            }
+
+            handleSubmit(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(e.target);
+                const totebag = document.querySelector('input[name="totebag"]:checked')?.value;
+                
+                if (!totebag) {
+                    alert('❌ Pilih jenis totebag!');
+                    return;
+                }
+
+                const order = {
+                    id: Date.now(),
+                    code: `LDRY-${String(this.orders.length + 1).padStart(3, '0')}`,
+                    customerName: document.getElementById('customerName').value,
+                    customerPhone: document.getElementById('customerPhone').value,
+                    totebag: totebag,
+                    serviceType: document.getElementById('serviceType').value,
+                    quantity: parseFloat(document.getElementById('quantity').value),
+                    price: parseInt(document.getElementById('priceValue').textContent.replace(/[^\d]/g, '')),
+                    status: 'Diterima',
+                    createdAt: new Date().toLocaleString('id-ID')
+                };
+
+                this.orders.unshift(order);
+                this.saveOrders();
+                this.renderOrders();
+                this.updateStats();
+                this.resetForm();
+                this.showNotification('✅ Order berhasil disimpan!');
+            }
+
+            updateStatus(orderId, newStatus) {
+                const order = this.orders.find(o => o.id === orderId);
+                if (order) {
+                    order.status = newStatus;
+                    this.saveOrders();
+                    this.renderOrders();
+                    this.updateStats();
+                    this.showNotification(`📋 Status diubah ke: ${newStatus}`);
+                }
+            }
+
+            deleteOrder(orderId) {
+                if (confirm('🗑️ Hapus order ini?')) {
+                    this.orders = this.orders.filter(o => o.id !== orderId);
+                    this.saveOrders();
+                    this.renderOrders();
+                    this.updateStats();
+                    this.showNotification('🗑️ Order dihapus!');
+                }
+            }
+
+            saveOrders() {
+                localStorage.setItem('washTrackOrders', JSON.stringify(this.orders));
+            }
+
+            resetForm() {
+                document.getElementById('orderForm').reset();
+                document.getElementById('totalPrice').style.display = 'none';
+                document.querySelectorAll('input[name="totebag"]').forEach(r => r.checked = false);
+            }
+
+            renderOrders() {
+                const container = document.getElementById('ordersList');
+                
+                if (this.orders.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            📭 Belum ada order<br>
+                            <small>Tambahkan order pertama Anda!</small>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = this.orders.map(order => `
+                    <div class="order-card">
+                        <div class="order-code">${order.code}</div>
+                        
+                        <div class="order-info">
+                            <div>
+                                <strong>${order.customerName}</strong><br>
+                                ${order.customerPhone}<br>
+                                👜 ${order.totebag}
+                            </div>
+                            <div>
+                                ${order.serviceType === 'kiloan' ? '⚖️' : '📦'} ${order.quantity} 
+                                ${order.serviceType === 'kiloan' ? 'kg' : 'pcs'}<br>
+                                💰 Rp ${order.price.toLocaleString('id-ID')}<br>
+                                📅 ${order.createdAt}
+                            </div>
+                        </div>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span class="status-badge status-${order.status.toLowerCase().replace(' ', '-')}">
+                                ${order.status}
+                            </span>
+                            
+                            <div class="status-buttons">
+                                <button class="btn" style="padding: 5px 10px; font-size: 12px; width: auto;" 
+                                        onclick="app.updateStatus(${order.id}, 'Diterima')">
+                                    Diterima
+                                </button>
+                                <button class="btn" style="padding: 5px 10px; font-size: 12px; width: auto; background: linear-gradient(135deg, #00b894, #00cec9);" 
+                                        onclick="app.updateStatus(${order.id}, 'Diproses')">
+                                    Proses
+                                </button>
+                                <button class="btn" style="padding: 5px 10px; font-size: 12px; width: auto; background: linear-gradient(135deg, #00cec9, #55a3ff);" 
+                                        onclick="app.updateStatus(${order.id}, 'Selesai')">
+                                    Selesai
+                                </button>
+                                <button class="btn" style="padding: 5px 10px; font-size: 12px; width: auto; background: linear-gradient(135deg, #636e72, #2d3436);" 
+                                        onclick="app.updateStatus(${order.id}, 'Diambil')">
+                                    Diambil
+                                </button>
+                                <button class="btn btn-danger" style="padding: 5px 10px; font-size: 12px; width: auto;" 
+                                        onclick="app.deleteOrder(${order.id})">
+                                    🗑️
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            updateStats() {
+                const total = this.orders.length;
+                const pending = this.orders.filter(o => o.status === 'Diterima').length;
+                const completed = this.orders.filter(o => o.status === 'Selesai' || o.status === 'Diambil').length;
+
+                document.getElementById('totalOrders').textContent = total;
+                document.getElementById('pendingOrders').textContent = pending;
+                document.getElementById('completedOrders').textContent = completed;
+            }
+
+            showNotification(message) {
+                // Simple notification
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed; top: 20px; right: 20px; background: #00b894; 
+                    color: white; padding: 15px 20px; border-radius: 10px; 
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.3); z-index: 1000;
+                    font-weight: 600; transform: translateX(400px); transition: all 0.3s ease;
+                `;
+                notification.textContent = message;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => notification.style.transform = 'translateX(0)', 100);
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(400px)';
+                    setTimeout(() => document.body.removeChild(notification), 300);
+                }, 3000);
+            }
+        }
+
+        // Initialize app
+        const app = new WashTrack();
+    </script>
+</body>
+</html>
